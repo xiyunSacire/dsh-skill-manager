@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.1] — 2026-12-01
+
+### Fixed
+- **不再把 DSH 宿主自带的包声明为 `dependencies`。** `@deepseek-ai/cordis`、
+  `@deepseek-ai/dsh-typert-protocol` 与 `zod` 移入 `peerDependencies`，`zod` 放宽为
+  `^3.23.8 || ^4.0.0`。此前它们会被重复安装到插件目录，运行时 `import` 命中的是旧副本
+  （cordis 4.0.4 / dsh-typert-protocol 0.2.0-rc.2 / zod 3.25.76），与宿主提供的版本
+  （4.1.0 / 0.2.2-rc.5 / 4.4.3）并存，存在"同一宿主里出现两个实例"的干扰风险，
+  Typert 尤其会表现为远端 404 或类型不匹配。
+- `dependencies` 现为空：插件不再自带任何运行时 npm 依赖，完全依赖宿主提供的 peer。
+- 三个包保留在 `devDependencies`，使 `autoInstallPeers=false` 的本仓库仍可
+  `typecheck` 与构建；`pnpm-lock.yaml` 已同步。
+
+### Notes
+- 兼容性范围未变：`cordis ^4.0.4`、`dsh-typert-protocol ^0.2.0-rc.2`，覆盖 DSH 0.2.x
+  这一代宿主（实测 0.2.2-rc.5 / cordis 4.1.0）。
+
 ## [0.4.0] — 2026-10-10
 
 ### Changed
