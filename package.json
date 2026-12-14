@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-manager",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "DSH Web UI plugin: view and delete your skills in ~/.dsh/skills from the sidebar — entries load into every session automatically.",
   "type": "module",
   "main": "lib/index.mjs",

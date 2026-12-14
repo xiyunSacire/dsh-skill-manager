@@ -10,6 +10,8 @@
  * - `delete` — remove a skill from the user skills directory (directory
  *   bundle `<name>/SKILL.md` or flat `<name>.md`). Bundled/project skills are
  *   never touched.
+ * - `reveal` — open the user skills directory in the OS file manager
+ *   (Explorer on Windows), creating it if missing.
  *
  * Creating skills is intentionally NOT exposed: new skills go through the
  * agent flow documented in the `dsh-skill-management` skill (write a SKILL.md
@@ -29,7 +31,7 @@
  */
 import { Context } from '@deepseek-ai/cordis';
 import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
-import type { SkillDeleteRequest, SkillDeleteValue, SkillListValue } from './types.ts';
+import type { SkillDeleteRequest, SkillDeleteValue, SkillListValue, SkillRevealValue } from './types.ts';
 export type * from './types.ts';
 declare module '@deepseek-ai/cordis' {
     interface Context {
@@ -68,5 +70,13 @@ export declare class SkillManagerService extends TypertRemoteService {
      * @throws on invalid names, missing entries, or non-user skills.
      */
     delete(request: SkillDeleteRequest): SkillDeleteValue;
+    /**
+     * Open the user skills directory (`~/.dsh/skills`) in the OS file manager
+     * (Explorer on Windows). The directory is created when missing so the
+     * button never dead-ends on a fresh machine.
+     * @returns the absolute directory path and whether the launch was dispatched.
+     * @throws when the opener process cannot be spawned.
+     */
+    reveal(): SkillRevealValue;
 }
 export default SkillManagerService;

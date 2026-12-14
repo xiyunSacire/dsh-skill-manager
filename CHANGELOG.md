@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0] — 2026-12-14
+
+### Added
+- 面板小贴士下方新增「📂 在资源管理器中显示」（en: *Show in Explorer*）按钮。
+  点击后调用新的 `skillManager.reveal` Remote 端点，由 host 半用系统文件管理器
+  打开用户技能目录 `$DSH_HOME/skills`（默认 `~/.dsh/skills`）：Windows 走
+  `explorer.exe`，macOS 走 `open`，Linux 走 `xdg-open`；目录不存在时先创建，
+  不会出现“点了没反应”的空目录情况。
+
 ## [0.4.1] — 2026-12-01
 
 ### Fixed

@@ -32,3 +32,10 @@ export interface SkillDeleteRequest {
 export interface SkillDeleteValue {
     readonly deleted: boolean;
 }
+/** @remote skillManager.reveal result value */
+export interface SkillRevealValue {
+    /** Absolute path of the user skills directory that was opened. */
+    readonly path: string;
+    /** Whether the OS file manager launch was dispatched. */
+    readonly opened: boolean;
+}

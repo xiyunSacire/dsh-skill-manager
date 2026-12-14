@@ -11,7 +11,8 @@ DSH（DeepSeek Harness）Web UI 插件：在左侧边栏增加「技能管理」
                    ├─ 列出全部技能（名称/描述/适用场景）
                    ├─ 搜索过滤
                    ├─ 单个删除（仅用户技能目录内的）
-                   └─ 小贴士：新增技能请使用 Agent（流程见 dsh-skill-management 技能）
+                   ├─ 小贴士：新增技能请使用 Agent（流程见 dsh-skill-management 技能）
+                   └─ 小贴士下方「📂 在资源管理器中显示」按钮（打开 ~/.dsh/skills）
 ```
 
 > ✅ **已在 DSH Desktop 2.0.17（@deepseek-ai 0.2.0-rc.2 平台，web profile）实测通过**：真实技能每会话自动加载；插件可查看与删除。
@@ -23,6 +24,7 @@ DSH（DeepSeek Harness）Web UI 插件：在左侧边栏增加「技能管理」
 | 左侧边栏入口 | 注册进 `sidebar.footer.action` 槽（侧边栏底部、设置按钮上方），纯文字入口 |
 | 查看 | `memoryManager.list`：直接扫描 `~/.dsh/skills` 目录（与技能发现同布局，frontmatter 最小解析描述），按名称/描述搜索 |
 | 删除 | `memoryManager.delete`：删除用户技能目录（`~/.dsh/skills/<name>/SKILL.md` 或 `<name>.md`）中的技能；bundled/项目技能受保护不可删 |
+| 打开技能目录 | 小贴士下方「在资源管理器中显示」按钮 → `skillManager.reveal`：host 用 `explorer.exe`（macOS `open` / Linux `xdg-open`）打开 `$DSH_HOME/skills`，目录不存在会先创建 |
 | 新增技能 | **不在插件内提供**——通过 Agent 创建（写入 `~/.dsh/skills` 下的 SKILL.md，流程记录在 `dsh-skill-management` 技能中），面板顶部有小贴士指引 |
 | 主题适配 | 全部使用 DSH 设计令牌 `--dsw-alias-*`，自动适配深色/浅色主题 |
 | 国际化 | zh / en 双语言字典，随 DSH locale 切换 |
@@ -49,7 +51,7 @@ dsh-skill-manager/
 │       ├── api.ts               # ctx.get('remote.memoryManager') 门面
 │       ├── locales.ts           # zh / en 字典
 │       ├── FooterAction.tsx     # 侧边栏底部入口
-│       ├── MemoryManagerPanel.tsx   # 管理面板（portal 全屏 overlay，查看+删除+小贴士）
+│       ├── MemoryManagerPanel.tsx   # 管理面板（portal 全屏 overlay，查看+删除+小贴士+在资源管理器中显示）
 │       ├── MemoryManager.module.css # CSS Modules（DSH 设计令牌）
 │       └── css-modules.d.ts
 ├── types/client/index.d.ts      # exports["./client"] 的声明入口
@@ -151,6 +153,7 @@ client-modules: client bundle not found; run `pnpm run build` before launch
 
 ## 版本历史
 
+- **v0.5.0（2026-12）**：小贴士下方新增「在资源管理器中显示」按钮（`skillManager.reveal` 远程方法 → `explorer.exe` / `open` / `xdg-open` 打开 `$DSH_HOME/skills`，目录不存在先创建）。
 - **v0.4.0（2026-10）**：适配 DSH desktop 2.0.17 的 `@deepseek-ai` 0.2.0-rc.2 平台。Typert strict codec 从 0.1.x 的 `{ mode:'strict', typeSymbol, schema: z.any() }` 迁移为 0.2.x 的 `{ mode:'strict', typeSymbol, create: () => z.any() }`（0.2.x 的 `dsh-typert-registry` 要求 `create()` 工厂，否则 host 构造时抛 `strict codec has no create() factory`）；依赖对齐 0.2.0-rc.2（cordis 4.0.4）；移除 0.2.x 已删除的 `@deepseek-ai/dsh-client-runtime`（`dsh.client.inject` 与 peerDeps 中删除）。
 - **v0.3.0 及更早**：基于 `@deepseek-ai` 0.1.0-rc.x 平台。
 

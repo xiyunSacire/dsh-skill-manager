@@ -11,12 +11,18 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { SkillDeleteRequest, SkillDeleteValue, SkillListValue } from '../types.ts'
+import type {
+  SkillDeleteRequest,
+  SkillDeleteValue,
+  SkillListValue,
+  SkillRevealValue,
+} from '../types.ts'
 
 /** The mounted `skillManager` namespace surface. */
 export interface SkillManagerNamespace {
   list(signal?: AbortSignal): Promise<RemoteResult<SkillListValue>>
   delete(request: SkillDeleteRequest, signal?: AbortSignal): Promise<RemoteResult<SkillDeleteValue>>
+  reveal(signal?: AbortSignal): Promise<RemoteResult<SkillRevealValue>>
 }
 
 let bound: Context | undefined
@@ -46,7 +52,9 @@ function namespace(): SkillManagerNamespace {
 export const skillApi: {
   list(): Promise<RemoteResult<SkillListValue>>
   delete(request: SkillDeleteRequest): Promise<RemoteResult<SkillDeleteValue>>
+  reveal(): Promise<RemoteResult<SkillRevealValue>>
 } = {
   list: () => namespace().list(),
   delete: request => namespace().delete(request),
+  reveal: () => namespace().reveal(),
 }

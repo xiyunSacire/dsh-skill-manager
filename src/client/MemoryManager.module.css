@@ -195,6 +195,14 @@
   line-height: 18px;
 }
 
+/* Row under the tip: "Show in Explorer" action. */
+.tipActions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 8px 20px 0;
+}
+
 .iconButton {
   min-width: 28px;
   padding: 0 6px;

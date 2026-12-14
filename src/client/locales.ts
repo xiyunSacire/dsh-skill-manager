@@ -15,6 +15,7 @@ export type MemoryManagerKey =
   | 'empty'
   | 'loadError'
   | 'delete'
+  | 'revealInExplorer'
   | 'whenToUse'
   | 'confirmDeleteTitle'
   | 'confirmDeleteBody'
@@ -36,6 +37,7 @@ export const zh: MemoryManagerLocale = {
   empty: '暂无技能。要新增技能，请让 Agent 按 dsh-skill-management 技能中的流程创建。',
   loadError: '加载失败',
   delete: '删除',
+  revealInExplorer: '在资源管理器中显示',
   whenToUse: '适用场景',
   confirmDeleteTitle: '删除技能',
   confirmDeleteBody: '确定删除技能「{name}」吗？删除后它将不再在会话中加载。',
@@ -55,6 +57,7 @@ export const en: MemoryManagerLocale = {
   empty: 'No skills yet. Ask an Agent to create one following the dsh-skill-management skill.',
   loadError: 'Failed to load',
   delete: 'Delete',
+  revealInExplorer: 'Show in Explorer',
   whenToUse: 'When to use',
   confirmDeleteTitle: 'Delete skill',
   confirmDeleteBody: 'Delete skill "{name}"? It will no longer load in any session.',

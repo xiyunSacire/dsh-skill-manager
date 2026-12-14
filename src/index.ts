@@ -10,6 +10,8 @@
  * - `delete` — remove a skill from the user skills directory (directory
  *   bundle `<name>/SKILL.md` or flat `<name>.md`). Bundled/project skills are
  *   never touched.
+ * - `reveal` — open the user skills directory in the OS file manager
+ *   (Explorer on Windows), creating it if missing.
  *
  * Creating skills is intentionally NOT exposed: new skills go through the
  * agent flow documented in the `dsh-skill-management` skill (write a SKILL.md
@@ -28,6 +30,7 @@
  * @module dsh-skill-manager
  */
 
+import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -39,6 +42,7 @@ import type {
   SkillDeleteValue,
   SkillItem,
   SkillListValue,
+  SkillRevealValue,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -182,6 +186,29 @@ export class SkillManagerService extends TypertRemoteService {
     rmSync(path, { recursive: true, force: true })
     mkdirSync(userSkillsDir(), { recursive: true })
     return { deleted: true }
+  }
+
+  /**
+   * Open the user skills directory (`~/.dsh/skills`) in the OS file manager
+   * (Explorer on Windows). The directory is created when missing so the
+   * button never dead-ends on a fresh machine.
+   * @returns the absolute directory path and whether the launch was dispatched.
+   * @throws when the opener process cannot be spawned.
+   */
+  @Remote('reveal')
+  reveal(): SkillRevealValue {
+    const dir = userSkillsDir()
+    mkdirSync(dir, { recursive: true })
+    const opener = process.platform === 'win32' ? 'explorer.exe'
+      : process.platform === 'darwin' ? 'open' : 'xdg-open'
+    try {
+      // Fire-and-forget: `explorer.exe` exits non-zero even on success, so we
+      // never wait for it; detached + unref keeps the host process free.
+      spawn(opener, [dir], { detached: true, stdio: 'ignore' }).unref()
+      return { path: dir, opened: true }
+    } catch (cause) {
+      businessError('spawn-failed', `could not open ${dir}: ${cause instanceof Error ? cause.message : String(cause)}`)
+    }
   }
 }
 

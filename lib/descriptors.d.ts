@@ -15,5 +15,5 @@
  * @module dsh-skill-manager/src/descriptors
  */
 import type { InvocationDescriptor } from '@deepseek-ai/dsh-typert-protocol';
-/** The two `skillManager` Remote endpoints (v2: list + delete skills). */
+/** The three `skillManager` Remote endpoints (v2: list + delete + reveal). */
 export declare const skillManagerDescriptors: readonly InvocationDescriptor[];

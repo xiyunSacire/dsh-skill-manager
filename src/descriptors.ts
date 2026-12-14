@@ -33,7 +33,7 @@ function requestParameter(typeSymbol: string): InvocationDescriptor['parameters'
   }
 }
 
-/** The two `skillManager` Remote endpoints (v2: list + delete skills). */
+/** The three `skillManager` Remote endpoints (v2: list + delete + reveal). */
 export const skillManagerDescriptors: readonly InvocationDescriptor[] = [
   {
     id: 'dsh-skill-manager#skillManager/list',
@@ -52,5 +52,14 @@ export const skillManagerDescriptors: readonly InvocationDescriptor[] = [
     invocation: { kind: 'direct' },
     parameters: [requestParameter('dsh-skill-manager/types#SkillDeleteRequest')],
     result: strictCodec('dsh-skill-manager/types#SkillDeleteValue'),
+  },
+  {
+    id: 'dsh-skill-manager#skillManager/reveal',
+    service: 'skillManager',
+    namespace: 'skillManager',
+    method: 'reveal',
+    invocation: { kind: 'direct' },
+    parameters: [],
+    result: strictCodec('dsh-skill-manager/types#SkillRevealValue'),
   },
 ]

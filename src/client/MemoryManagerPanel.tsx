@@ -24,7 +24,7 @@ export interface MemoryManagerPanelProps {
   readonly onClose: () => void
 }
 
-/** Full skill management panel: view + delete only. */
+/** Full skill management panel: view + delete + reveal the skills folder. */
 export function MemoryManagerPanel(props: MemoryManagerPanelProps): JSX.Element {
   const { t, onClose } = props
   const [skills, setSkills] = useState<readonly SkillItem[]>([])
@@ -72,6 +72,15 @@ export function MemoryManagerPanel(props: MemoryManagerPanelProps): JSX.Element 
     await load()
   }
 
+  const revealSkillsDir = async (): Promise<void> => {
+    try {
+      const result = await skillApi.reveal()
+      if (!result.ok) setError(result.error.message)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause))
+    }
+  }
+
   return createPortal(
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={t('panelTitle')}>
       <div className={styles.panel}>
@@ -84,6 +93,14 @@ export function MemoryManagerPanel(props: MemoryManagerPanelProps): JSX.Element 
         </div>
 
         <div className={styles.tip}>{t('tip')}</div>
+
+        <div className={styles.tipActions}>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={() => void revealSkillsDir()}
+          >📂 {t('revealInExplorer')}</button>
+        </div>
 
         <div className={styles.toolbar}>
           <input
